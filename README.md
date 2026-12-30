@@ -37,6 +37,7 @@ Please use public sources only. Don't add personal details of private individual
 |---|---|
 | `data/apps.csv`, `data/apps-more.csv` | One row for each app, kept in two files |
 | `data/money.csv` | Costs found, each with its stage, year and source, and whether it covers the app or the whole project |
+| `data/budgets.csv` | What each department spent on and planned for digital work |
 | `data/app_store.csv` | App Store ratings in India |
 | `data/reviews.csv` | A few public reviews of each app, shortened in our own words |
 | `data/details.csv` | Why an app was built, what it does, and how the builder was chosen |
@@ -70,6 +71,7 @@ To load the data into a Postgres database, run the build, then:
 
 - Google Play shows only a minimum for downloads, such as "5 lakh+". Apple shows none, and active users are not public.
 - A cost marked "whole project" covers much more than the app. An estimate or a budget is not money spent.
+- A cost marked "shared budget" is an official budget line that names the app and also pays for other work. It is left out of every total.
 - One app can have several figures for the same work, so rows in `data/money.csv` must not be added up. Totals on the site use one figure for each app: the firmest on record.
 - A missing figure means none was found. It does not mean nobody uses the app.
 - Whether an app is major, made for an event, or similar to another is a judgement.
