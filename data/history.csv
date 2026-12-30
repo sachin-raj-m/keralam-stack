@@ -1,0 +1,22 @@
+app_id,date,measure,value,source
+k-smart,2026-04,reviews,11077,AppBrain
+k-smart,2026-12,reviews,15400,Google Play
+k-smart,2026-04,rating,4.22,AppBrain
+k-smart,2026-12,rating,4.7,Google Play
+harithamithram-app,2026-01,downloads at least,50000,Google Play
+harithamithram-app,2026-12,downloads at least,100000,Google Play
+pwd4u,2025-03,downloads at least,50000,Google Play
+pwd4u,2026-12,downloads at least,100000,Google Play
+prd-live,2017-11,downloads at least,100000,Third-party review
+prd-live,2026-12,downloads at least,500000,Google Play
+dwms-connect,2023-01,downloads reported,962000,ANI
+dwms-connect,2026-10,downloads at least,1000000,Google Play
+dwms-connect,2023-01,rating,4.02,ANI
+ente-ksrtc-neo-oprs,2026-10,installs estimated,1600000,AppBrain
+ente-ksrtc-neo-oprs,2026-11,installs estimated,1712458,Chrome-Stats
+aims,2024-09,downloads at least,50000,Google Play
+aims,2026-12,downloads at least,50000,Google Play
+ayyan,2025-11,downloads at least,100000,Google Play
+ayyan,2026-12,downloads at least,100000,Google Play
+ente-ration-card,2023-07,downloads at least,1000000,Google Play
+ente-ration-card,2026-12,downloads at least,1000000,Google Play

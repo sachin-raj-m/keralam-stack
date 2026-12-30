@@ -1,0 +1,123 @@
+initiative_id,org_id,role,source_id
+e-district,nic,Built by,nic-brochure
+e-office,nic,Built by,nic-brochure
+esamiksha,nic,Built by,nic-brochure
+compose,nic,Built by,nic-brochure
+aebas,nic,Built by,nic-brochure
+ifms-k,nic,Built by,nic-brochure
+spark,nic,Built by,nic-brochure
+pension-portal,nic,Built by,nic-brochure
+budget-2,nic,Built by,nic-brochure
+e-anumathi,nic,Built by,nic-brochure
+bds,nic,Built by,nic-brochure
+emli,nic,Built by,nic-brochure
+gainpf,nic,Built by,nic-brochure
+lac-ads,nic,Built by,nic-brochure
+ag-gems,nic,Built by,nic-brochure
+ag-pension,nic,Built by,nic-brochure
+ag-gpf,nic,Built by,nic-brochure
+ag-vlc,nic,Built by,nic-brochure
+pearl,nic,Built by,nic-brochure
+lotis,nic,Built by,nic-brochure
+jeevanrekha,nic,Built by,nic-brochure
+relis,nic,Built by,nic-brochure
+emaps,nic,Built by,nic-brochure
+ente-bhoomi,nic,Built by,nic-brochure
+rcms,nic,Built by,nic-brochure
+ksheerasree,nic,Built by,nic-brochure
+aims-portal,nic,Built by,nic-brochure
+fims,nic,Built by,nic-brochure
+realcraft,nic,Built by,nic-brochure
+iexams,nic,Built by,nic-brochure
+hscap,nic,Built by,nic-brochure
+k-dat,nic,Built by,nic-brochure
+capnic,nic,Built by,nic-brochure
+scholarships,nic,Built by,nic-brochure
+ldms,nic,Built by,nic-brochure
+clinical-establishments,nic,Built by,nic-brochure
+ehospital,nic,Built by,nic-brochure
+e-challan,nic,Built by,nic-brochure
+vahan-sarathi,nic,Built by,nic-brochure
+irad,nic,Built by,nic-brochure
+price,nic,Built by,nic-brochure
+secure,nic,Built by,nic-brochure
+k-swift,nic,Built by,nic-brochure
+kompas,nic,Built by,nic-brochure
+cis-high-court,nic,Built by,nic-brochure
+hc-recruitment,nic,Built by,nic-brochure
+ecourts,nic,Built by,nic-brochure
+misago,nic,Built by,nic-brochure
+ccis,nic,Built by,nic-brochure
+ciskat,nic,Built by,nic-brochure
+janahitam,nic,Built by,nic-brochure
+e-drop,nic,Built by,nic-brochure
+order,nic,Built by,nic-brochure
+athidhi-portal,nic,Built by,nic-brochure
+epos,nic,Maintains the software,om-epos
+k-fon,bel,"Contractor, lead",hc-kfon
+k-fon,railtel,Contractor,hc-kfon
+k-fon,srit,Contractor,inkl-kfon
+k-fon,ls-cable,Contractor,inkl-kfon
+k-fon,ksitil,Runs the project,hc-kfon
+cm-grievance,cdit,Runs it,spb-it-14
+psc-exam,cdit,Runs it,spb-it-14
+health-portal,cdit,Chosen to build,go-2114
+licence-cards,cdit,Provides office support,th-rc
+licence-cards,iti,Prints the cards,th-rc
+safe-kerala,keltron,"Contractor, lead",om-aicam-bid
+safe-kerala,srit,Subcontractor,om-aicam-bid
+hi-tech-school,kite,Runs the project,edu-kite
+hi-tech-lab,kite,Runs the project,kite-ar-23
+samagra-portal,kite,Built by,dc-kite
+sampoorna,kite,Runs it,cppr-edtech
+little-kites,kite,Runs it,kite-ar-23
+school-broadband,bsnl,Provides the connections,pti-kite
+school-broadband,kite,Runs the project,pti-kite
+k-reap,asap,Technical support,kshec-kreap
+k-reap,mkcl,Provides the base software,kshec-kreap
+digital-science-park,duk,Runs it,wiki-dsp
+kawacham,ksdma,Built by,dte-kawacham
+counter-drone,police,Built by,om-drone
+cyberdome,police,Runs it,bprd-dome
+e-samrudha,duk,Built by,uni-samrudha
+cctns,tcs,Contractor,police-cctns
+coop-software,tcs,"Chosen first, contract ended",db-coop
+smart-meters-2,gridcrest,Lowest bidder,sq-meters
+k-smart-platform,ikm,Built by,om-ksmart
+pol-app,tcs,Built by,
+ente-ksrtc-neo-oprs,maventech,Built by,
+ente-ration-card,nic,Built by,
+k-smart,ikm,Built by,
+gok-direct,qkopy,Built by,
+bevq,faircode,Built by,
+kerala-pension,nic,Built by,
+sampoorna-plus,kite,Built by,
+saphalam-kite,kite,Built by,
+aims,nic,Built by,
+ente-ksrtc-neo,dimts,Built by,
+athidhi-kerala,nic,Built by,
+she-care-kerala,qkopy,Built by,
+bashamitram,cdit,Built by,
+spark-onmobile,nic,Built by,
+lucky-bill,duk,Built by,
+dwms-connect,duk,Built by,
+mannu-mam,duk,Built by,
+pms-it,duk,Built by,
+haritha-drishti,duk,Built by,
+duk360,duk,Built by,
+lokakeralam-online,duk,Built by,
+state-movie-ticket-app-no-name-yet,duk,Built by,
+harithamithram-app,ikm,Built by,
+kify,ikm,Built by,
+ksmart-know-your-land,ikm,Built by,
+eat-right-kerala,inventlabs,Built by,
+citizen-sentinel,nic,Built by,
+m-sevanam,nic,Built by,
+kudumbashree-me-survey,netroxe,Built by,
+madhuri-ai-radio,duk,Built by,
+kathir,vassar,Built by,
+farm-extension-manager,kau-cc,Built by,
+asap-connect,srv,Built by,
+sagara,nic,Built by,
+kasp-health,kdisc,Built by,
+e-samrudha-farmer-app,duk,Technical support,

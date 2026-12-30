@@ -1,0 +1,13 @@
+__pycache__/
+.DS_Store
+.env*
+node_modules/
+
+# Private working notes
+CLAUDE.md
+docs/brief.md
+
+# Made by scripts/build.py
+site/records.json
+site/meta.json
+db/seed.sql
