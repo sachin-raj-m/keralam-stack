@@ -27,7 +27,7 @@ You don't need to write code. The most useful help is a correction, a missing ap
 6. Run `python3 scripts/build.py`. It lists the problems if a row breaks a rule.
 7. Open a pull request that says what changed and why.
 
-**Where help is needed most:** what an app cost, who built it, and departments not searched yet: Water Resources, Ports, Social Justice, Scheduled Castes Development, Scheduled Tribes Development, Personnel and Administrative Reforms, Parliamentary Affairs, and Environment.
+**Where help is needed most:** what an app cost, who built it, and departments not searched yet: Ports and Parliamentary Affairs.
 
 Please use public sources only. Don't add personal details of private individuals, or documents that were not made public.
 
@@ -37,7 +37,7 @@ Please use public sources only. Don't add personal details of private individual
 |---|---|
 | `data/apps.csv`, `data/apps-more.csv` | One row for each app, kept in two files |
 | `data/money.csv` | Costs found, each with its stage, year and source, and whether it covers the app or the whole project |
-| `data/budgets.csv` | What each department spent on and planned for digital work |
+| `data/budgets.csv` | Budget lines that name an app: what was allotted and what was used each year. They also pay for other work |
 | `data/app_store.csv` | App Store ratings in India |
 | `data/reviews.csv` | A few public reviews of each app, shortened in our own words |
 | `data/details.csv` | Why an app was built, what it does, and how the builder was chosen |
