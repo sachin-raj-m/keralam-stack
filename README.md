@@ -27,7 +27,7 @@ This is an independent project, not a government website.
 | `site/` | The website: plain HTML, CSS and JavaScript, no build tools |
 | `db/schema.sql` | The database for Postgres or Supabase. The build writes `seed.sql` next to it |
 | `brand/` | Wordmark, icon and social image |
-| `.github/workflows/site.yml` | Checks, tests and publishes the site |
+| `vercel.json` | Tells Vercel how to build and serve the site |
 | `tests/test_site.py` | Opens the site in a browser and checks every page |
 
 ## Run it
@@ -37,7 +37,13 @@ The site's data files and the database file are not in the repo, because the bui
     python3 scripts/build.py
     python3 -m http.server -d site 8000
 
-Then open http://localhost:8000. Any static host can serve the `site` folder, including GitHub Pages. The question box on the Ask page works only when the site is open in Claude. Elsewhere, its starter questions open the matching records.
+Then open http://localhost:8000. The question box on the Ask page works only when the site is open in Claude. Elsewhere, its starter questions open the matching records.
+
+## Put it online
+
+Import the repository in Vercel and deploy. `vercel.json` holds the settings, so there is nothing to fill in. Every push to `main` then rebuilds the site. If a record breaks a rule, the build stops and the last good version stays online.
+
+Any other static host works too: run the build, then serve the `site` folder.
 
 ## Use the database
 
