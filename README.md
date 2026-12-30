@@ -20,7 +20,7 @@ You don't need to write code. The most useful help is a correction, a missing ap
 **Edit the data yourself:**
 
 1. Fork the repository.
-2. Add or edit a row in `data/apps.csv`. Every app needs a `source_url`. Leave unknown cells empty; never guess.
+2. Add or edit a row in `data/apps.csv` or `data/apps-more.csv`. Every app needs a `source_url`. Leave unknown cells empty; never guess.
 3. Give store figures a date in `figures_seen`.
 4. Put a cost in `data/money.csv`, with its stage and its source from `data/sources.csv`.
 5. Put App Store ratings in `data/app_store.csv`. Put reviews in `data/reviews.csv`, in your own words, with a link and no names.
@@ -35,7 +35,7 @@ Please use public sources only. Don't add personal details of private individual
 
 | File | What it holds |
 |---|---|
-| `data/apps.csv` | One row for each app |
+| `data/apps.csv`, `data/apps-more.csv` | One row for each app, kept in two files |
 | `data/money.csv` | Costs found, each with its stage, year and source, and whether it covers the app or the whole project |
 | `data/app_store.csv` | App Store ratings in India |
 | `data/reviews.csv` | A few public reviews of each app, shortened in our own words |

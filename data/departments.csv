@@ -15,15 +15,15 @@ transport,Transport,Transport and infrastructure,Motor Vehicles Department; KSRT
 public-works,Public Works,Transport and infrastructure,Roads; Buildings,Searched
 power,Power,Transport and infrastructure,KSEB; ANERT; Electricity Regulatory Commission,Searched
 housing,Housing,Transport and infrastructure,Housing Board; LIFE Mission,Searched
-water,Water Resources,Transport and infrastructure,Kerala Water Authority; Irrigation,Not searched yet
+water,Water Resources,Transport and infrastructure,Kerala Water Authority; Irrigation,Searched
 ports,Ports,Transport and infrastructure,Maritime Board,Not searched yet
 labour,Labour,Work and social welfare,Labour; Employment; Factories and Boilers,Searched
 women-child,Women and Child Development,Work and social welfare,Women and Child Development; Child rights commission,Searched
 sports,Sports and Youth Affairs,Work and social welfare,Directorate of Sports; Sports Council; Sports Kerala Foundation,Searched
 norka,Norka,Work and social welfare,Norka Roots,Searched
-social-justice,Social Justice,Work and social welfare,Social Justice Directorate; Social Security Mission,Not searched yet
-sc,Scheduled Castes Development,Work and social welfare,,Not searched yet
-st,Scheduled Tribes Development,Work and social welfare,,Not searched yet
+social-justice,Social Justice,Work and social welfare,Social Justice Directorate; Social Security Mission,Searched
+sc,Scheduled Castes Development,Work and social welfare,,Searched
+st,Scheduled Tribes Development,Work and social welfare,,Searched
 home,Home,Safety and administration,Kerala Police; Fire and Rescue; Prisons,Searched
 disaster,Disaster Management,Safety and administration,State Disaster Management Authority,Searched
 law,Law and Judiciary,Safety and administration,Law Department; High Court; Administrative Tribunal,Searched
@@ -32,7 +32,7 @@ secretariat,Legislature and Secretariat,Safety and administration,Chief Minister
 planning,Planning (K-DISC),Safety and administration,K-DISC; Knowledge Economy Mission; Planning Board,Searched
 psc,Public Service Commission,Safety and administration,Kerala PSC,Searched
 public-relations,Public Relations,Safety and administration,Information and Public Relations,Searched
-par,Personnel and Administrative Reforms,Safety and administration,,Not searched yet
+par,Personnel and Administrative Reforms,Safety and administration,,Searched
 parliamentary,Parliamentary Affairs,Safety and administration,,Not searched yet
 civil-supplies,Civil Supplies,"Consumers, culture and environment",Civil Supplies; Supplyco,Searched
 legal-metrology,Legal Metrology,"Consumers, culture and environment",Legal Metrology,Searched
@@ -40,5 +40,5 @@ excise,Excise,"Consumers, culture and environment",Excise; Beverages Corporation
 tourism,Tourism and Culture,"Consumers, culture and environment",Tourism; Culture; Film bodies; Archaeology,Searched
 forest,Forest,"Consumers, culture and environment",Forest and Wildlife,Searched
 devaswom,Devaswom,"Consumers, culture and environment",Devaswom boards,Searched
-environment,Environment,"Consumers, culture and environment",Environment and Climate Change; Pollution Control Board,Not searched yet
+environment,Environment,"Consumers, culture and environment",Environment and Climate Change; Pollution Control Board,Searched
 unknown,Not confirmed,Owner not confirmed,,Searched
