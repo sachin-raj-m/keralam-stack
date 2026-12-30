@@ -1,44 +1,44 @@
 id,name,sector,bodies,coverage
-it,Information Technology,IT and digital governance,Kerala State IT Mission; KSITIL; K-FON; Kerala Startup Mission; C-DIT,Systems and money searched
-general-education,General Education,Education,KITE; SCERT; Higher secondary,Systems and money searched
-higher-education,Higher Education,Education,Higher Education Council; Digital University Kerala; ASAP; Technical and Collegiate Education; universities,Systems and money searched
-health,Health,Health,Health Services; Medical Education; Medical Services Corporation; State Health Agency; National Health Mission,Systems and money searched
-industries,Industries,Industry,KSIDC; KINFRA; Mining and Geology; public sector companies,"Apps searched, systems from official lists only"
-lsg,Local Self Government,Local government,"Information Kerala Mission; Kudumbashree; KILA; corporations, municipalities and panchayats","Apps searched, systems from official lists only"
-finance,Finance and Taxes,Finance and revenue,Treasuries; State GST; Registration; State Lotteries; KSFE,Systems and money searched
-revenue,Revenue,Finance and revenue,Land Revenue; Survey and Land Records,Systems and money searched
-agriculture,Agriculture,Farming and co-operation,Agriculture; Soil Survey; Kerala Agricultural University,"Apps searched, systems from official lists only"
-animal-husbandry,Animal Husbandry and Dairy,Farming and co-operation,Animal Husbandry; Dairy Development,Systems and money searched
-fisheries,Fisheries,Farming and co-operation,Fisheries; Matsyafed,"Apps searched, systems from official lists only"
-cooperation,Co-operation,Farming and co-operation,Co-operation Department; primary co-operative societies,Systems and money searched
-transport,Transport,Transport and infrastructure,Motor Vehicles Department; KSRTC; Kochi Metro; Water Transport,Systems and money searched
-public-works,Public Works,Transport and infrastructure,Roads; Buildings,"Apps searched, systems from official lists only"
-power,Power,Transport and infrastructure,KSEB; ANERT; Electricity Regulatory Commission,Systems and money searched
-housing,Housing,Transport and infrastructure,Housing Board; LIFE Mission,"Apps searched, systems from official lists only"
+it,Information Technology,IT and digital governance,Kerala State IT Mission; KSITIL; K-FON; Kerala Startup Mission; C-DIT,Searched
+general-education,General Education,Education,KITE; SCERT; Higher secondary,Searched
+higher-education,Higher Education,Education,Higher Education Council; Digital University Kerala; ASAP; Technical and Collegiate Education; universities,Searched
+health,Health,Health,Health Services; Medical Education; Medical Services Corporation; State Health Agency; National Health Mission,Searched
+industries,Industries,Industry,KSIDC; KINFRA; Mining and Geology; public sector companies,Searched
+lsg,Local Self Government,Local government,"Information Kerala Mission; Kudumbashree; KILA; corporations, municipalities and panchayats",Searched
+finance,Finance and Taxes,Finance and revenue,Treasuries; State GST; Registration; State Lotteries; KSFE,Searched
+revenue,Revenue,Finance and revenue,Land Revenue; Survey and Land Records,Searched
+agriculture,Agriculture,Farming and co-operation,Agriculture; Soil Survey; Kerala Agricultural University,Searched
+animal-husbandry,Animal Husbandry and Dairy,Farming and co-operation,Animal Husbandry; Dairy Development,Searched
+fisheries,Fisheries,Farming and co-operation,Fisheries; Matsyafed,Searched
+cooperation,Co-operation,Farming and co-operation,Co-operation Department; primary co-operative societies,Searched
+transport,Transport,Transport and infrastructure,Motor Vehicles Department; KSRTC; Kochi Metro; Water Transport,Searched
+public-works,Public Works,Transport and infrastructure,Roads; Buildings,Searched
+power,Power,Transport and infrastructure,KSEB; ANERT; Electricity Regulatory Commission,Searched
+housing,Housing,Transport and infrastructure,Housing Board; LIFE Mission,Searched
 water,Water Resources,Transport and infrastructure,Kerala Water Authority; Irrigation,Not searched yet
 ports,Ports,Transport and infrastructure,Maritime Board,Not searched yet
-labour,Labour,Work and social welfare,Labour; Employment; Factories and Boilers,"Apps searched, systems from official lists only"
-women-child,Women and Child Development,Work and social welfare,Women and Child Development; Child rights commission,"Apps searched, systems from official lists only"
-sports,Sports and Youth Affairs,Work and social welfare,Directorate of Sports; Sports Council; Sports Kerala Foundation,Systems and money searched
-norka,Norka,Work and social welfare,Norka Roots,"Apps searched, systems from official lists only"
+labour,Labour,Work and social welfare,Labour; Employment; Factories and Boilers,Searched
+women-child,Women and Child Development,Work and social welfare,Women and Child Development; Child rights commission,Searched
+sports,Sports and Youth Affairs,Work and social welfare,Directorate of Sports; Sports Council; Sports Kerala Foundation,Searched
+norka,Norka,Work and social welfare,Norka Roots,Searched
 social-justice,Social Justice,Work and social welfare,Social Justice Directorate; Social Security Mission,Not searched yet
 sc,Scheduled Castes Development,Work and social welfare,,Not searched yet
 st,Scheduled Tribes Development,Work and social welfare,,Not searched yet
-home,Home,Safety and administration,Kerala Police; Fire and Rescue; Prisons,Systems and money searched
-disaster,Disaster Management,Safety and administration,State Disaster Management Authority,Systems and money searched
-law,Law and Judiciary,Safety and administration,Law Department; High Court; Administrative Tribunal,"Apps searched, systems from official lists only"
-elections,Elections,Safety and administration,State Election Commission; Chief Electoral Officer,"Apps searched, systems from official lists only"
-secretariat,Legislature and Secretariat,Safety and administration,Chief Minister’s Office; General Administration; Legislature; Printing,"Apps searched, systems from official lists only"
-planning,Planning (K-DISC),Safety and administration,K-DISC; Knowledge Economy Mission; Planning Board,"Apps searched, systems from official lists only"
-psc,Public Service Commission,Safety and administration,Kerala PSC,"Apps searched, systems from official lists only"
-public-relations,Public Relations,Safety and administration,Information and Public Relations,"Apps searched, systems from official lists only"
+home,Home,Safety and administration,Kerala Police; Fire and Rescue; Prisons,Searched
+disaster,Disaster Management,Safety and administration,State Disaster Management Authority,Searched
+law,Law and Judiciary,Safety and administration,Law Department; High Court; Administrative Tribunal,Searched
+elections,Elections,Safety and administration,State Election Commission; Chief Electoral Officer,Searched
+secretariat,Legislature and Secretariat,Safety and administration,Chief Minister’s Office; General Administration; Legislature; Printing,Searched
+planning,Planning (K-DISC),Safety and administration,K-DISC; Knowledge Economy Mission; Planning Board,Searched
+psc,Public Service Commission,Safety and administration,Kerala PSC,Searched
+public-relations,Public Relations,Safety and administration,Information and Public Relations,Searched
 par,Personnel and Administrative Reforms,Safety and administration,,Not searched yet
 parliamentary,Parliamentary Affairs,Safety and administration,,Not searched yet
-civil-supplies,Civil Supplies,"Consumers, culture and environment",Civil Supplies; Supplyco,Systems and money searched
-legal-metrology,Legal Metrology,"Consumers, culture and environment",Legal Metrology,"Apps searched, systems from official lists only"
-excise,Excise,"Consumers, culture and environment",Excise; Beverages Corporation,"Apps searched, systems from official lists only"
-tourism,Tourism and Culture,"Consumers, culture and environment",Tourism; Culture; Film bodies; Archaeology,"Apps searched, systems from official lists only"
-forest,Forest,"Consumers, culture and environment",Forest and Wildlife,"Apps searched, systems from official lists only"
-devaswom,Devaswom,"Consumers, culture and environment",Devaswom boards,"Apps searched, systems from official lists only"
+civil-supplies,Civil Supplies,"Consumers, culture and environment",Civil Supplies; Supplyco,Searched
+legal-metrology,Legal Metrology,"Consumers, culture and environment",Legal Metrology,Searched
+excise,Excise,"Consumers, culture and environment",Excise; Beverages Corporation,Searched
+tourism,Tourism and Culture,"Consumers, culture and environment",Tourism; Culture; Film bodies; Archaeology,Searched
+forest,Forest,"Consumers, culture and environment",Forest and Wildlife,Searched
+devaswom,Devaswom,"Consumers, culture and environment",Devaswom boards,Searched
 environment,Environment,"Consumers, culture and environment",Environment and Climate Change; Pollution Control Board,Not searched yet
-unknown,Not confirmed,Owner not confirmed,,"Apps searched, systems from official lists only"
+unknown,Not confirmed,Owner not confirmed,,Searched
