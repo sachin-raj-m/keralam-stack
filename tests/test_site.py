@@ -36,11 +36,11 @@ async def main():
         await g.goto(url); await g.wait_for_selector('.apps'); check('every app is listed', await every() == len(R))
         await g.fill('#q', 'ksrtc'); check('search', 0 < await every() < 10); await g.click('[data-clear]')
         await g.select_option('#dept', 'Forest'); check('department filter', await every() == sum(r['department'] == 'Forest' for r in R)); await g.click('[data-clear]')
-        await g.select_option('#cost', 'Any public cost'); check('cost filter', await every() == len({i for m in M['money'] for i in [m['app_id'], *m.get('also', [])]} & ids))
+        await g.select_option('#cost', 'Any public cost'); check('cost filter', await every() == len({i for m in M['money'] if m['scope'] != 'Shared budget' for i in [m['app_id'], *m.get('also', [])]} & ids))
         await g.select_option('#sort', 'cost');
         first = await rows.first.locator('a').get_attribute('href')
         FIRM = ['Spent', 'Owed', 'Contract', 'Tender', 'Sanction', 'Funds given', 'Budget', 'Stated cost', 'Estimate', 'Proposed', 'Disputed claim']
-        firm = {i: min((m for m in M['money'] if m['app_id'] == i), key=lambda m: (FIRM.index(m['stage']), -m['amount_inr'])) for i in {m['app_id'] for m in M['money']} & ids}  # the site ranks apps by their firmest figure
+        firm = {i: min((m for m in M['money'] if m['app_id'] == i and m['scope'] != 'Shared budget'), key=lambda m: (FIRM.index(m['stage']), -m['amount_inr'])) for i in {m['app_id'] for m in M['money'] if m['scope'] != 'Shared budget'} & ids}  # the site ranks apps by their firmest figure
         check('highest cost first', first in ['#app-' + i for i, m in firm.items() if m['amount_inr'] == max(x['amount_inr'] for x in firm.values())]); await g.click('[data-clear]')
         for k in ('type', 'loads', 'rate', 'upd', 'maker'):      # the choices in each of these cover every app
             total = 0
