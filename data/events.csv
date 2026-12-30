@@ -1,0 +1,65 @@
+date,initiative_id,department,type,text,source_id
+2016,bds,,Launch,Bill Discounting System comes into use,nic-brochure
+2016,emli,,Launch,EMLI starts issuing letters of credit,nic-brochure
+2016,secure,,Launch,Kerala starts using SECURE for rural works estimates,nic-brochure
+2016-07,ehealth,,Money,"e-Health is expected to cost about ₹96 crore, most of it from the Centre",om-ehealth
+2017,,Information Technology,Decision,Departments may buy IT products worth up to ₹5 lakh directly from startups,dd-startup
+2017-01-25,ehealth,,Launch,e-Health Kerala is launched in Thiruvananthapuram,blog-ehealth
+2017-02-02,cyberdome,,Progress,A national police research project on Cyberdome is approved,bprd-dome
+2017-05-18,k-fon,,Money,"First sanction for K-FON: ₹1,028.20 crore",hc-kfon
+2017-08,,General Education,Decision,"IT@School becomes a state company, KITE",edu-kite
+2017-08-31,hi-tech-school,,Tender or contract,"KITE invites tenders for 60,250 laptops and for projectors",dc-kite
+2017-09,hi-tech-school,,Money,"KIIFB’s approval of ₹493.50 crore for 4,775 schools is reported",dc-kite
+2018,,Information Technology,Decision,The direct purchase limit from startups rises to ₹20 lakh,dd-startup
+2018,misago,,Launch,MISAGO starts tracking government court cases,nic-brochure
+2018,tax-computerisation,,Audit or court,The national auditor reports that ₹7.43 crore of central money lapsed,cag-rev-18
+2018-05-21,epos,,Launch,"ePoS machines are declared in place in all 14,374 ration shops",il-epos
+2019,e-anumathi,,Launch,e-Anumathi starts issuing digitally signed sanctions,nic-brochure
+2019,price,,Launch,PRICE 3.0 comes into use for public works,nic-brochure
+2019,ksheerasree,,Launch,Ksheerasree opens for dairy farmers and co-operatives,nic-brochure
+2019,fims,,Launch,FIMS starts registering fishers,nic-brochure
+2019,k-swift,,Launch,K-SWIFT opens as a single window for business approvals,nic-brochure
+2019,compose,,Launch,COMPOSE takes over the state gazette,nic-brochure
+2019,jeevanrekha,,Launch,Pensioners start biometric checks with Jeevanrekha,nic-brochure
+2020,safe-kerala,,Tender or contract,KELTRON invites bids for the AI cameras,om-aicam-bid
+2020,lotis,,Launch,LOTIS starts running lottery sales,nic-brochure
+2020,ccis,,Launch,Departments start following court cases on CCIS,nic-brochure
+2020,e-challan,,Launch,e-Challan is launched for traffic fines,dh-challan
+2021,coop-software,,Tender or contract,TCS is chosen for the co-operative software at ₹206 crore,db-coop
+2021,esamiksha,,Launch,Kerala eSamiksha comes into use,nic-brochure
+2021-02-18,k-fon,,Launch,First phase of K-FON is launched,spb-it-14
+2022,ente-bhoomi,,Launch,Ente Bhoomi starts with the digital resurvey,nic-brochure
+2022-04-06,counter-drone,,Progress,"Police say a counter-drone vehicle is nearly complete, at a cost of ₹1 crore",om-drone
+2022-07-27,school-broadband,,Decision,KITE and BSNL agree on 100 Mbps connections for schools,pti-kite
+2022-11-01,digital-resurvey,,Launch,Digital resurvey begins in the first 200 villages,kk-resurvey
+2022-12,digital-resurvey,,Money,Landowners are to pay for the resurvey along with land tax,om-resurvey
+2022-12-29,k-smart-platform,,Money,Kochi Smart Mission’s ₹23 crore share in K-SMART is reported,om-ksmart
+2023,athidhi-portal,,Launch,Athidhi portal starts registering migrant workers,nic-brochure
+2023,k-fon,,Audit or court,The national auditor raises queries about the K-FON contract,hc-kfon
+2023-04,safe-kerala,,Launch,AI traffic cameras are launched,mm-aicam
+2023-04-26,safe-kerala,,Audit or court,The government orders an inquiry into the AI camera project,om-aicam-probe
+2023-06-02,epos,,Problem,Ration shops across the state close while an ePoS software fault is fixed,om-epos
+2023-08-01,digital-science-park,,Launch,Digital Science Park begins operating,wiki-dsp
+2023-11,licence-cards,,Problem,"Printing of driving licences and registration cards stops, with ₹8.66 crore owed to the printer",th-rc
+2023-12,ehealth,,Progress,"e-Health reaches 600 institutions, with 130 more planned",mb-ehealth
+2024-03-25,licence-cards,,Progress,Licence and registration card printing is reported to have resumed,th-rc
+2024-06,digital-resurvey,,Progress,165 villages have been notified under the resurvey,kk-resurvey-24
+2024-07-27,smart-meters-1,,Tender or contract,KSEB issues a ₹211 crore tender for the first smart meters,serc-order
+2024-09-13,k-fon,,Audit or court,The High Court gives judgment on a petition against the K-FON contract,hc-kfon
+2024-10,coop-software,,Problem,The first co-operative software deal ends. The government says TCS withdrew; the opposition says it was cancelled,db-coop
+2024-12-04,k-reap,,Problem,Kannur University teachers boycott evaluation on K-REAP,om-kreap
+2025-01-21,kawacham,,Launch,KaWaCHaM disaster warning system is launched,dte-kawacham
+2025-03,coop-software,,Decision,A new tender for the co-operative software is decided on,db-coop
+2025-08-14,cyberdome,,Money,An order sets out the year’s police technology schemes,go-2755
+2025-08-30,e-samrudha,,Launch,e-Samrudha is launched for veterinary hospitals,uni-samrudha
+2025-10,ifms-k,,Audit or court,The national auditor’s report on the treasury system comes out,cag-ifms
+2025-11-26,k-reap,,Decision,Higher Education Council minutes carry an agreement to offer K-REAP to universities and autonomous colleges,kshec-min
+2026-01-05,smart-meters-2,,Money,"KSEB’s second phase of smart meters is approved, with a sanction of ₹3,260 crore",tp-meters
+2026-01-17,smart-meters-2,,Tender or contract,KSEB opens the tender for its second phase of smart meters,tp-meters
+2026-01-19,smart-meters-1,,Progress,"KSEB’s first phase of smart meters is about half installed, with billing still manual",om-meters
+2026-03-27,coop-software,,Problem,The opposition alleges the co-operative software now costs far more. The Chief Minister rejects this,fed-coop
+2026-06,,Finance and Taxes,Money,The revised budget cuts the state’s annual plan by about 15%,plan-2026
+2026-06-30,health-portal,,Money,₹23.81 lakh is sanctioned for a health website and dashboard,go-2114
+2026-09-05,smart-meters-2,,Tender or contract,"GridCrest is the lowest bidder for KSEB’s second phase of smart meters, at ₹3,241 crore",sq-meters
+2026-11-30,game-keralam,,Decision,A sports Bill proposing the Game Keralam portal is introduced,om-sports-nov
+2026-12-11,game-keralam,,Decision,The Assembly’s approval of the sports Bill is reported,om-sports-dec
