@@ -30,6 +30,18 @@ body{background:var(--well)}
 .apps td:first-child span{display:block;color:var(--soft-fg);margin-top:3px}.apps tbody tr:hover a{text-decoration:underline;text-underline-offset:4px}.apps a:focus-visible{outline:0}.apps tr:has(a:focus-visible){outline:3px solid var(--ring);outline-offset:-2px;border-radius:12px}
 .apps .oy-tag{display:block;width:fit-content;margin-top:5px;font-weight:600;white-space:nowrap}.apps td:last-child{white-space:nowrap}
 
+/* dashboard. Three steps of one amber scale: spent is the strongest. */
+:root,[data-theme=light]{--spent:#6e460c;--approved:#e0a33b;--guess:#f3dfb9}[data-theme=dark]{--spent:#f7dfae;--approved:#e0a33b;--guess:#5a441c}@media(prefers-color-scheme:dark){:root:not([data-theme]){--spent:#f7dfae;--approved:#e0a33b;--guess:#5a441c}}
+.Spent{background:var(--spent)}.Approved{background:var(--approved)}.Estimated{background:var(--guess);box-shadow:inset 0 0 0 1.5px var(--approved)}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;font-weight:500;color:var(--soft-fg)}.key i,.dot{display:inline-block;width:14px;height:14px;border-radius:5px;margin-right:8px;vertical-align:-2px}
+.bars{display:grid;gap:14px}.bars .b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-size:16px;font-weight:500}.bars a{color:inherit}.bars em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}.track{grid-column:1/-1;display:flex;gap:2px;height:14px;border-radius:7px;background:color-mix(in srgb,var(--fg) 7%,transparent);overflow:hidden}.track i{height:100%;border-radius:7px;flex:none}
+.fig{align-content:end}.fig .oy-figure b{font-size:clamp(48px,5.2vw,80px);line-height:.9}.proof .oy-figure b{font-size:clamp(48px,5vw,76px);line-height:.95}.proof{min-height:320px}.oy-figure small a{color:inherit}
+.head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}.fields{display:flex;gap:12px}.fields select{min-width:220px}
+.scroll{overflow-x:auto}.ledger{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}.ledger th{font-size:14px;font-weight:600;text-align:start;padding:10px 20px 10px 0;box-shadow:inset 0 -1.5px var(--fg);white-space:nowrap}.ledger td{padding:16px 20px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}.ledger .n{text-align:end}.ledger b{font-size:17px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}.stage{white-space:nowrap}.ledger small{display:block;font-size:14px;color:var(--soft-fg)}.ledger td:last-child,.ledger th:last-child{padding-right:0}.ledger td:first-child a{font-weight:600}
+.pairs tbody th{font-size:15px!important}.pairs td b{font-size:18px}
+.big{font-size:22px;line-height:1.45;letter-spacing:-.015em;max-width:30em}.ticks{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.ticks li{padding:8px 16px;border-radius:var(--r-control);background:var(--wash);font-weight:500}
+.srcs{list-style:none;margin:0;padding:0}.srcs li{padding:12px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}.srcs .oy-small{display:block}
+
 /* one app */
 .costs{align-content:start;gap:20px}.costs .sum{display:block;font:600 clamp(44px,4.6vw,64px)/1 var(--font-serif);font-variant-numeric:lining-nums;letter-spacing:-.02em;margin-bottom:12px}.costs p+p{margin-top:6px}
 .stores{border-collapse:collapse;width:100%}.stores th{font-size:14px;font-weight:600;text-align:start;color:var(--soft-fg)}.stores tbody th{font-size:17px;color:var(--ink)}.stores td,.stores th{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule)}.stores td b{font-size:22px;font-weight:600;letter-spacing:-.025em}
@@ -42,13 +54,17 @@ body{background:var(--well)}
 /* the closing sheet */
 #join{min-height:540px;align-content:space-between;gap:48px}#join .oy-art{width:min(46%,400px);right:-3%;bottom:-70px}#join .oy-lede{max-width:20em}#join .oy-stack{gap:24px}
 
+@media(max-width:1000px){.ledger thead{display:none}.ledger,.ledger tbody{display:block}.ledger tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;padding:20px 0;border-top:1px solid var(--rule)}.ledger td{display:block;padding:0;border:0}.ledger .n{text-align:start}.ledger td[data-l=Covers],.ledger td:not([data-l]){grid-column:1/-1}.ledger td:first-child a{font-size:20px}.ledger td[data-l]::before{content:attr(data-l);display:block;font-size:14px;color:var(--soft-fg)}}
 @media(max-width:1100px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.filters .search{grid-column:span 2}}
 /* below this width each row becomes a card with its labels */
 @media(max-width:900px){.page{gap:8px;padding:8px}.top{padding-left:20px}
  .apps thead{display:none}.apps,.apps tbody{display:block;width:100%}.apps tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;padding:22px 0;border-top:1px solid var(--rule)}.apps td{display:block;padding:0;border:0}.apps td:first-child{width:auto;grid-column:1/-1}.apps td:first-child a{font-size:22px}
  .apps td[data-l]::before{content:attr(data-l);display:block;font-size:14px;color:var(--soft-fg)}.apps td:last-child{white-space:normal}
  #join{min-height:600px}#join .oy-art{width:min(88%,400px);bottom:-6%;right:-12%}.oy-byline{border-radius:24px}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.top{padding:6px 6px 6px 16px;border-radius:22px}.top .brand svg{height:28px}.top nav a{padding:0 11px;font-size:14px}.top nav a:last-child{display:none}
+@media(prefers-reduced-transparency:reduce){.top nav{background:var(--paper)}}
+@media(max-width:640px){.top{padding:14px 16px;border-radius:22px}.top .brand svg{height:28px}.top{justify-content:center}
+ .top nav{position:fixed;z-index:5;inset:auto 8px max(8px,env(safe-area-inset-bottom));padding:5px;border-radius:24px;background:var(--glass);border:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:var(--lift)}.top nav a{flex:auto;justify-content:center;padding:0 8px;border-radius:19px;font-size:14px}.page{padding-bottom:84px}
+ .proof{min-height:290px}.fields select{width:100%}.oy-bento>.fig{grid-column:1/-1}.big{font-size:19px}
  .cover{min-height:180px}.cover .oy-art{width:240px;bottom:-40%}
  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .search,.filters label:last-child{grid-column:1/-1}.filters select{padding:0 8px}
  .oy-sheet .notes{grid-template-columns:minmax(0,1fr);gap:4px}.notes dd{margin-bottom:16px}.stores td b{font-size:18px}.stores td,.stores th{padding-right:8px}.stores tbody th{font-size:15px}.stores td{font-size:14px}}
