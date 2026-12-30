@@ -68,3 +68,4 @@ body{background:var(--well)}
  .cover{min-height:180px}.cover .oy-art{width:240px;bottom:-40%}
  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .search,.filters label:last-child{grid-column:1/-1}.filters select{padding:0 8px}
  .oy-sheet .notes{grid-template-columns:minmax(0,1fr);gap:4px}.notes dd{margin-bottom:16px}.stores td b{font-size:18px}.stores td,.stores th{padding-right:8px}.stores tbody th{font-size:15px}.stores td{font-size:14px}}
+.ledger.plan td:first-child small a{font-size:14px;letter-spacing:0;font-weight:500}

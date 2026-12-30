@@ -49,9 +49,10 @@ async def main():
         for h in ('dashboard', 'departments', *('dept-' + d['id'] for d in M['departments'])):
             await g.goto(url + '#' + h); await g.wait_for_timeout(60); body = await g.inner_text('main')
             if any(x in body for x in ('undefined', 'NaN', '[object', 'Infinity')): check(f'page: {h}', False)
-        await g.goto(url + '#dashboard'); await g.wait_for_timeout(80); check('dashboard lists every cost', await g.locator('.ledger tbody tr').count() == sum(m['app_id'] in ids for m in M['money']))
+        await g.goto(url + '#dashboard'); await g.wait_for_timeout(80); check('dashboard lists every cost', await g.locator('.ledger:not(.plan) tbody tr').count() == sum(m['app_id'] in ids for m in M['money']))
         async with g.expect_download() as d: await g.click('[data-csv]')
         check('costs CSV', (await d.value).suggested_filename.endswith('.csv'))
+        check('dashboard lists every budget line', await g.locator('.plan tbody tr').count() == len(M['budgets']))
         await g.goto(url + '#about'); await g.wait_for_timeout(80); check('about', 'undefined' not in await g.inner_text('main'))
         broken = []
         for r in R:
