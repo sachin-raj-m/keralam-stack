@@ -64,22 +64,22 @@ function askRender(text, esc) {
     if (item) html += `<li>${inline(item[1])}</li>`; else if (line.trim()) html += `<p>${inline(line.replace(/^#+\s*/, ''))}</p>`;
   }
   if (list) html += '</ul>';
-  return html + (refs.length ? `<div class="refs"><h3>Records and sources behind this answer</h3><ol>${refs.map(({ hit, kind }) => `<li>${kind === 'by' ? `<button type="button" class="plain" data-rec="${esc(hit.id)}">${esc(hit.name)}</button>` : `<a href="${esc(hit.url)}" target="_blank" rel="noopener">${esc(hit.title)}</a> <span class="small">${esc(hit.publisher)}</span>`}</li>`).join('')}</ol></div>` : '');
+  return html + (refs.length ? `<div class="refs"><h3>Records and sources behind this answer</h3><ol>${refs.map(({ hit, kind }) => `<li>${kind === 'by' ? `<button type="button" class="plain" data-rec="${esc(hit.id)}">${esc(hit.name)}</button>` : `<a href="${esc(hit.url)}" target="_blank" rel="noopener">${esc(hit.title)}</a> <span class="oy-small">${esc(hit.publisher)}</span>`}</li>`).join('')}</ol></div>` : '');
 }
 
 let askEsc = String;
 function askView(esc) {
   askEsc = esc;
-  return `<section class="askbox"><h1>Ask the record</h1><p class="sub" style="margin-top:8px">Answers use only what is on this site, and link to it.</p>
-  <form id="askform" hidden><label for="askq">Your question</label><div><input id="askq" type="text" maxlength="400" autocomplete="off" value="${esc(AS.q)}"><button class="btn fill" id="askgo">Ask</button></div><p class="small">Claude writes the answer and can make mistakes, so open the links before you quote it. It uses your own Claude plan and asks your permission first.</p></form>
-  <p class="small" id="askoff" hidden>Asking in your own words works when this page is open in Claude. The questions below still open the matching records.</p>
-  <div id="answer" aria-live="polite"></div></section>
-  <section><h2>Questions to start with</h2><div class="starters">${ASKED.map(([q, a, t], i) => `<div><button type="button" class="plain" data-q="${i}">${esc(q)}</button><button type="button" class="btn" ${a}>${t}</button></div>`).join('')}</div></section>`;
+  return `<div class="oy-bento"><section class="oy-sheet opener" style="--w:8;--m:12"><div class="oy-stack"><h1 class="oy-hero">Ask the record</h1><p class="oy-lede">Answers use only what is on this site, and link to it.</p></div>
+  <form id="askform" hidden><label class="oy-input" for="askq">What do you want to know?</label><div><input id="askq" type="text" maxlength="400" autocomplete="off" value="${esc(AS.q)}"><button class="oy-btn primary" id="askgo">Ask</button></div><p class="oy-small">Claude writes the answer and can make mistakes, so open the links before you quote it. It uses your own Claude plan and asks your permission first.</p></form>
+  <p id="askoff" hidden>Choose a question to open the records that answer it.</p><div id="answer" aria-live="polite"></div></section>
+  <section class="oy-sheet proof" data-surface="black" style="--w:4;--m:12"><div class="oy-figure"><b>${ASKED.length}</b><span>ready questions</span><small>Open one below</small></div><i class="oy-shape"></i></section></div>
+  <section class="oy-sheet"><h2>Start with one of these</h2><div class="starters">${ASKED.map(([q, a, t], i) => `<div><button type="button" class="plain" data-q="${i}">${esc(q)}</button><button type="button" class="oy-btn small" ${a}>${t}</button></div>`).join('')}</div></section>`;
 }
 function askPaint() {
   const el = document.getElementById('answer'), b = document.getElementById('askgo'); if (!el) return;
   b.textContent = AS.busy ? 'Stop' : 'Ask';
-  el.innerHTML = (AS.busy && !AS.a ? '<p class="sub">Reading the records. This can take up to a minute.</p>' : AS.a ? askRender(AS.a, askEsc) : '') + (AS.note ? `<p class="small">${askEsc(AS.note)}</p>` : '');
+  el.innerHTML = (AS.busy && !AS.a ? '<p class="sub">Reading the records. This can take up to a minute.</p>' : AS.a ? askRender(AS.a, askEsc) : '') + (AS.note ? `<p class="oy-small">${askEsc(AS.note)}</p>` : '');
 }
 async function askReady() {
   askPaint();

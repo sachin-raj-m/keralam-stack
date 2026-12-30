@@ -53,10 +53,10 @@ async def main():
         check('every record opens', not broken, broken); await g.keyboard.press('Escape')
 
         for old, new in (('overview', 'departments'), ('apps', 'initiatives'), ('overlaps', 'gaps'), ('spending', 'money')):
-            await at(old); check(f'old link #{old}', await g.locator('.tabs [aria-current]').get_attribute('href') == '#' + new)
-        await at('initiatives'); await g.check('#f-status-1')
+            await at(old); check(f'old link #{old}', await g.locator('.oy-side nav [aria-current]').get_attribute('href') == '#' + new)
+        await at('initiatives'); await g.click('[data-open]'); await g.check('#f-status-1'); await g.click('#filters .close')
         want = sum(r['status'] == 'Rolling out' for r in R); check('a filter narrows the list', await g.locator('.list-t tbody tr').count() == want)
-        await g.click('[data-clear]')
+        await g.click('main [data-clear]')
         for kind, view, want in (('records', 'initiatives', len(R)), ('money', 'money', len(M['money']))):
             await at(view)
             async with g.expect_download() as d: await g.click(f'[data-csv="{kind}"]')
