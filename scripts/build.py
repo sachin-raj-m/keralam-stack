@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 AS_OF = datetime.date(2026, 12, 30)          # date of the newest reading; change it when you refresh
 LAKH = 100_000
-STAGES = ['Estimate', 'Stated cost', 'Sanction', 'Budget', 'Funds given', 'Tender', 'Contract', 'Spent', 'Owed', 'Disputed claim']
+STAGES = ['Proposed', 'Estimate', 'Stated cost', 'Sanction', 'Budget', 'Funds given', 'Tender', 'Contract', 'Spent', 'Owed', 'Disputed claim']
 ALLOWED = {
     'apps': {
         'type': {'Major', 'Event or one-time', 'Other ongoing', 'Unclear', 'Not launched'},
@@ -25,7 +25,7 @@ ALLOWED = {
         'evidence': {'Official document', 'Official statement in the news', 'News or secondary report', 'Disputed'}},
     'organisations': {'type': {'State body', 'Central body', 'Private company', 'Other public or joint company'}},
     'departments': {'coverage': {'Searched', 'Not searched yet'}},
-    'reviews': {'store': {'Google Play', 'App Store'}, 'view': {'Praise', 'Complaint'}},
+    'reviews': {'store': {'Google Play', 'App Store'}, 'view': {'Praise', 'Complaint'}, 'topic': {'', 'Payments', 'Not working', 'Signing in', 'Missing feature', 'Slow response'}},
     'sources': {'read': {'Page', 'Part of page', 'Search extract'}},
 }
 STATUS = {'Active': 'In use', 'Stale': 'Not maintained', 'Withdrawn': 'Withdrawn', 'Planned': 'Not launched', 'Listed': 'Not confirmed', 'Unverified': 'Not confirmed'}
@@ -54,7 +54,7 @@ def signal(a):
     return 'Modest reach' if d >= 10_000 else 'Low reach'
 
 def main():
-    T = {n: rows(n) for n in ('sources', 'departments', 'organisations', 'apps', 'roles', 'money', 'history', 'app_store', 'reviews')}
+    T = {n: rows(n) for n in ('sources', 'departments', 'organisations', 'apps', 'roles', 'money', 'history', 'app_store', 'reviews', 'details')}
     overlaps = json.loads((ROOT / 'data' / 'overlaps.json').read_text(encoding='utf-8'))
     for n, rules in ALLOWED.items():
         for r in T[n]:
@@ -88,9 +88,11 @@ def main():
         if m['amount_inr'] <= 0: bad.append(f"{m['id']}: amount must be above zero")
         if not m['fy']: bad.append(f"{m['id']}: give a financial year or 'Not stated'")
         if not m['sources']: bad.append(f"{m['id']}: no source")
-        refs(m['id'], m['sources'], known['sources'], 'source'); refs(m['id'], [m['app_id']], known['apps'], 'app')
+        refs(m['id'], m['sources'], known['sources'], 'source'); refs(m['id'], [m['app_id'], *split(m['also'])], known['apps'], 'app')
+        m['also'] = split(m['also'])
+    for d in T['details']: d['features'] = split(d['features'])
     for h in T['history']: refs('history', [h['app_id']], known['apps'], 'app'); h['value'] = float(h['value'])
-    for n in ('app_store', 'reviews'):
+    for n in ('app_store', 'reviews', 'details'):
         for r in T[n]:
             refs(n, [r['app_id']], known['apps'], 'app')
             if not r['url'].startswith('http'): bad.append(f"{n} {r['app_id']}: no link")
@@ -107,7 +109,7 @@ def main():
 
     slim = lambda items: [{k: v for k, v in r.items() if v not in ('', None, []) and k != 'source_ids'} for r in items]
     lines = lambda items: '[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in items) + '\n]'
-    meta = {n: slim(T[n]) for n in ('sources', 'departments', 'organisations', 'roles', 'money', 'history', 'app_store', 'reviews')} | {'overlaps': overlaps}
+    meta = {n: slim(T[n]) for n in ('sources', 'departments', 'organisations', 'roles', 'money', 'history', 'app_store', 'reviews', 'details')} | {'overlaps': overlaps}
     (ROOT / 'site/records.json').write_text(lines(out) + '\n', encoding='utf-8')
     (ROOT / 'site/meta.json').write_text(f'{{\n"as_of": "{AS_OF}",\n' + ',\n'.join(f'"{k}": {lines(v)}' for k, v in meta.items()) + '\n}\n', encoding='utf-8')
     seed(out, T, overlaps)
@@ -132,7 +134,9 @@ def seed(out, T, overlaps):
     put('overlap_apps', ['group_id', 'app_id'], [{'group_id': o['id'], 'app_id': i} for o in overlaps for i in o['apps']])
     put('app_readings', ['app_id', 'seen', 'measure', 'value', 'source'], [{**h, 'seen': h['date']} for h in T['history']])
     put('app_store', ['app_id', 'rating', 'ratings', 'url', 'seen'], T['app_store'])
-    put('reviews', ['app_id', 'store', 'date', 'view', 'says', 'url'], T['reviews'])
+    put('reviews', ['app_id', 'store', 'date', 'view', 'topic', 'says', 'url'], T['reviews'])
+    put('details', ['app_id', 'why', 'features', 'chosen', 'url'], [{**d, 'features': '; '.join(d['features'])} for d in T['details']])
+    put('money_shared', ['money_id', 'app_id'], [{'money_id': m['id'], 'app_id': i} for m in T['money'] for i in m['also']])
     lines.append('commit;')
     (ROOT / 'db/seed.sql').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 

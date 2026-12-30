@@ -30,7 +30,10 @@ create table app_store (                    -- Apple's store in India; it does n
   app_id text primary key references apps, rating numeric(2,1), ratings int, url text not null, seen text not null
 );
 create table reviews (                      -- a few public reviews, in our own words
-  id bigint generated always as identity primary key, app_id text not null references apps, store text not null, date text, view text not null, says text not null, url text not null
+  id bigint generated always as identity primary key, app_id text not null references apps, store text not null, date text, view text not null, topic text, says text not null, url text not null
+);
+create table details (                      -- why an app was built, what it does, and how the builder was chosen
+  app_id text primary key references apps, why text, features text, chosen text, url text not null
 );
 create table roles (
   app_id text not null references apps, org_id text not null references organisations, role text not null, source_id text references sources,
@@ -45,6 +48,7 @@ create table money (                        -- one row per public figure; never 
   note text
 );
 create table money_sources (money_id text references money, source_id text references sources, primary key (money_id, source_id));
+create table money_shared (money_id text references money, app_id text references apps, primary key (money_id, app_id)); -- other apps in the same project
 create table overlap_groups (id text primary key, name text not null, strength text not null, finding text not null);
 create table overlap_apps (group_id text references overlap_groups, app_id text references apps, primary key (group_id, app_id));
 
@@ -55,7 +59,7 @@ create index on money (app_id);
 -- Row level security: everyone may read, nobody may write without an owner's key.
 do $$ declare t text; begin
   for t in select tablename from pg_tables where schemaname = current_schema() and tablename in
-    ('departments','sources','organisations','apps','app_store','reviews','app_readings','roles','money','money_sources','overlap_groups','overlap_apps')
+    ('departments','sources','organisations','apps','app_store','reviews','details','money_shared','app_readings','roles','money','money_sources','overlap_groups','overlap_apps')
   loop
     execute format('alter table %I enable row level security', t);
     execute format('create policy "public read" on %I for select using (true)', t);

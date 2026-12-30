@@ -7,6 +7,8 @@
 
 What each app does, which department runs it, what it cost where that is public, its downloads and ratings on Google Play, its ratings on the App Store, who built it, and what users say. Each app links to its sources, and a missing figure is marked as missing.
 
+The site has four parts: the list of apps with filters, a page for each app, a dashboard of the money by year and department, and a page for each department.
+
 This is an independent project, not a government website.
 
 ## Contribute
@@ -37,6 +39,7 @@ Please use public sources only. Don't add personal details of private individual
 | `data/money.csv` | Costs found, each with its stage, year and source, and whether it covers the app or the whole project |
 | `data/app_store.csv` | App Store ratings in India |
 | `data/reviews.csv` | A few public reviews of each app, shortened in our own words |
+| `data/details.csv` | Why an app was built, what it does, and how the builder was chosen |
 | `data/roles.csv`, `data/organisations.csv` | Who built which app |
 | `data/overlaps.json` | Apps that do similar jobs |
 | `data/history.csv` | Older downloads and ratings, with dates |
@@ -67,6 +70,7 @@ To load the data into a Postgres database, run the build, then:
 
 - Google Play shows only a minimum for downloads, such as "5 lakh+". Apple shows none, and active users are not public.
 - A cost marked "whole project" covers much more than the app. An estimate or a budget is not money spent.
+- One app can have several figures for the same work, so rows in `data/money.csv` must not be added up. Totals on the site use one figure for each app: the firmest on record.
 - A missing figure means none was found. It does not mean nobody uses the app.
 - Whether an app is major, made for an event, or similar to another is a judgement.
 
