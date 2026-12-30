@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-AS_OF = datetime.date(2026, 12, 24)          # date of the newest reading; change it when you refresh
+AS_OF = datetime.date(2026, 12, 30)          # date of the newest reading; change it when you refresh
 LAKH = 100_000
 STAGES = ['Estimate', 'Stated cost', 'Sanction', 'Budget', 'Funds given', 'Tender', 'Contract', 'Spent', 'Owed', 'Disputed claim']
 ALLOWED = {
@@ -20,11 +20,12 @@ ALLOWED = {
         'audience': {'Public', 'Public and staff', 'Staff', 'Not confirmed'},
         'verification': {'Government confirmed', 'News confirmed', 'Store or secondary only', 'Needs checking'}},
     'money': {
-        'stage': set(STAGES), 'counted': {'yes', 'no'},
+        'scope': {'The app', 'Whole project'}, 'stage': set(STAGES), 'counted': {'yes', 'no'},
         'nature': {'Mostly software', 'Mostly equipment, networks or field work', 'Both', 'Upkeep', 'Not stated'},
         'evidence': {'Official document', 'Official statement in the news', 'News or secondary report', 'Disputed'}},
     'organisations': {'type': {'State body', 'Central body', 'Private company', 'Other public or joint company'}},
     'departments': {'coverage': {'Searched', 'Not searched yet'}},
+    'reviews': {'store': {'Google Play', 'App Store'}, 'view': {'Praise', 'Complaint'}},
     'sources': {'read': {'Page', 'Part of page', 'Search extract'}},
 }
 STATUS = {'Active': 'In use', 'Stale': 'Not maintained', 'Withdrawn': 'Withdrawn', 'Planned': 'Not launched', 'Listed': 'Not confirmed', 'Unverified': 'Not confirmed'}
@@ -53,12 +54,12 @@ def signal(a):
     return 'Modest reach' if d >= 10_000 else 'Low reach'
 
 def main():
-    T = {n: rows(n) for n in ('sources', 'departments', 'organisations', 'apps', 'roles', 'money', 'history')}
+    T = {n: rows(n) for n in ('sources', 'departments', 'organisations', 'apps', 'roles', 'money', 'history', 'app_store', 'reviews')}
     overlaps = json.loads((ROOT / 'data' / 'overlaps.json').read_text(encoding='utf-8'))
     for n, rules in ALLOWED.items():
         for r in T[n]:
             for k, ok in rules.items():
-                if r[k] not in ok: bad.append(f"{n} {r['id']}: {k} '{r[k]}' is not allowed")
+                if r[k] not in ok: bad.append(f"{n} {r.get('id') or r['app_id']}: {k} '{r[k]}' is not allowed")
     known = {}
     for n in ('sources', 'departments', 'organisations', 'apps', 'money'):
         for i, c in Counter(r['id'] for r in T[n]).items():
@@ -89,6 +90,11 @@ def main():
         if not m['sources']: bad.append(f"{m['id']}: no source")
         refs(m['id'], m['sources'], known['sources'], 'source'); refs(m['id'], [m['app_id']], known['apps'], 'app')
     for h in T['history']: refs('history', [h['app_id']], known['apps'], 'app'); h['value'] = float(h['value'])
+    for n in ('app_store', 'reviews'):
+        for r in T[n]:
+            refs(n, [r['app_id']], known['apps'], 'app')
+            if not r['url'].startswith('http'): bad.append(f"{n} {r['app_id']}: no link")
+    for r in T['app_store']: r['rating'], r['ratings'] = float(r['rating']) if r['rating'] else None, int(r['ratings']) if r['ratings'] else None
     for o in overlaps: refs(o['id'], o['apps'], known['apps'], 'app')
     if bad: print('\n'.join(bad)); sys.exit(f'{len(bad)} problem(s). Nothing written.')
 
@@ -101,7 +107,7 @@ def main():
 
     slim = lambda items: [{k: v for k, v in r.items() if v not in ('', None, []) and k != 'source_ids'} for r in items]
     lines = lambda items: '[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in items) + '\n]'
-    meta = {n: slim(T[n]) for n in ('sources', 'departments', 'organisations', 'roles', 'money', 'history')} | {'overlaps': overlaps}
+    meta = {n: slim(T[n]) for n in ('sources', 'departments', 'organisations', 'roles', 'money', 'history', 'app_store', 'reviews')} | {'overlaps': overlaps}
     (ROOT / 'site/records.json').write_text(lines(out) + '\n', encoding='utf-8')
     (ROOT / 'site/meta.json').write_text(f'{{\n"as_of": "{AS_OF}",\n' + ',\n'.join(f'"{k}": {lines(v)}' for k, v in meta.items()) + '\n}\n', encoding='utf-8')
     seed(out, T, overlaps)
@@ -120,11 +126,13 @@ def seed(out, T, overlaps):
     put('apps', ['id', 'name', 'type', 'type_reason', 'purpose', 'function', 'task', 'audience', 'department_id', 'agency', 'publisher', 'package', 'ios', 'status', 'signal', 'downloads', 'installs_est', 'installs_30d', 'installs_30d_seen', 'rating', 'reviews',
                  'launched', 'launch_year', 'last_updated', 'figures_seen', 'verification', 'evidence', 'evidence_url', 'source_url', 'note'], [{**r, 'department_id': dep[r['department']]} for r in out])
     put('roles', ['app_id', 'org_id', 'role', 'source_id'], T['roles'])
-    put('money', ['id', 'app_id', 'stage', 'covers', 'nature', 'amount_inr', 'fy', 'payer', 'payee', 'evidence', 'counted', 'note'], T['money'])
+    put('money', ['id', 'app_id', 'scope', 'stage', 'covers', 'nature', 'amount_inr', 'fy', 'payer', 'payee', 'evidence', 'counted', 'note'], T['money'])
     put('money_sources', ['money_id', 'source_id'], [{'money_id': m['id'], 'source_id': s} for m in T['money'] for s in m['sources']])
     put('overlap_groups', ['id', 'name', 'strength', 'finding'], overlaps)
     put('overlap_apps', ['group_id', 'app_id'], [{'group_id': o['id'], 'app_id': i} for o in overlaps for i in o['apps']])
     put('app_readings', ['app_id', 'seen', 'measure', 'value', 'source'], [{**h, 'seen': h['date']} for h in T['history']])
+    put('app_store', ['app_id', 'rating', 'ratings', 'url', 'seen'], T['app_store'])
+    put('reviews', ['app_id', 'store', 'date', 'view', 'says', 'url'], T['reviews'])
     lines.append('commit;')
     (ROOT / 'db/seed.sql').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 

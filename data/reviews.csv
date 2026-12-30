@@ -1,0 +1,42 @@
+app_id,store,date,view,says,url
+k-smart,Google Play,2026-12-08,Complaint,"Past transactions and downloads fail, and UPI payments don’t go through.",https://play.google.com/store/apps/details?id=com.ksmart.lsgd
+k-smart,Google Play,2026-12-02,Complaint,"Couldn’t download a receipt for a payment made in the app, and had to visit the office.",https://play.google.com/store/apps/details?id=com.ksmart.lsgd
+k-smart,Google Play,2026-10-01,Complaint,"Stopped working after an update, even after clearing the cache.",https://play.google.com/store/apps/details?id=com.ksmart.lsgd
+k-smart,App Store,2025-11-30,Praise,Easy to use and well built. Officials should record why an application is rejected.,https://apps.apple.com/in/app/ksmart-local-self-government/id6474283674
+pol-app,Google Play,,Praise,The new design looks clean and is very easy to use.,https://play.google.com/store/apps/details?id=com.keralapolice
+pol-app,Google Play,,Complaint,"Since the September 2026 update, reporting a traffic violation is nearly impossible.",https://play.google.com/store/apps/details?id=com.keralapolice
+pol-app,Google Play,,Complaint,Updating a blood donor profile ends in an error.,https://play.google.com/store/apps/details?id=com.keralapolice
+pol-app,App Store,2024-06-14,Praise,Useful details of police stations and emergency numbers. Wants an easier way to download clearance certificates.,https://apps.apple.com/in/app/pol-app-kerala-police/id1500016489
+ente-ksrtc-neo-oprs,Google Play,2026-12,Praise,"Clean, smooth and reliable for booking. The surname box should accept initials.",https://play.google.com/store/apps/details?id=com.maven.onlineksrtcswift
+ente-ksrtc-neo-oprs,App Store,2024-09-16,Praise,"Clear routes, and planning a trip is easy.",https://apps.apple.com/in/app/ente-ksrtc-neo-oprs/id6449036466
+ente-ksrtc-neo-oprs,App Store,2025-11-04,Complaint,A return booking failed about 12 times. Booking two single trips worked.,https://apps.apple.com/in/app/ente-ksrtc-neo-oprs/id6449036466
+ente-ksrtc-neo-oprs,App Store,2025-02-06,Complaint,"Money left the account by UPI, the app showed an error, and no refund came.",https://apps.apple.com/in/app/ente-ksrtc-neo-oprs/id6449036466
+kseb,Google Play,,Praise,"Bills, usage and payment history are all in one place, and connection changes can be requested.",https://play.google.com/store/apps/details?id=com.mobile.kseb
+kseb,Google Play,,Complaint,"Can’t sign in to the app, though the same details work on the website.",https://play.google.com/store/apps/details?id=com.mobile.kseb
+kseb,App Store,2024-06-06,Complaint,Wants a way to report when the local office doesn’t answer the phone.,https://apps.apple.com/in/app/kseb/id6480101275
+ksfe-power,Google Play,,Praise,"Much improved lately, and payments are quick.",https://play.google.com/store/apps/details?id=com.ksfeapp
+ksfe-power,App Store,2025-10-08,Praise,"The redesign is a pleasure to use, but the option to name a proxy for chitty auctions is gone.",https://apps.apple.com/in/app/ksfe-power/id6466136644
+ksfe-power,App Store,,Complaint,Payments no longer work from abroad because of a SIM check.,https://apps.apple.com/in/app/ksfe-power/id6466136644
+ksfe-power,Google Play,,Complaint,"Fingerprint sign-in doesn’t work, so the PIN is needed every time.",https://play.google.com/store/apps/details?id=com.ksfeapp
+ente-ration-card,App Store,,Complaint,Almost every feature is broken.,https://apps.apple.com/in/app/ente-ration-card/id6444330209
+ente-ration-card,App Store,2024-10-16,Complaint,"Shows the card’s members, but the ration due to each person won’t open.",https://apps.apple.com/in/app/ente-ration-card/id6444330209
+ente-ration-card,App Store,2022-12-06,Complaint,None of the functions work.,https://apps.apple.com/in/app/ente-ration-card/id6444330209
+kerala-pension,Google Play,,Praise,Pension details are at your fingertips. Total pension and tax deducted are missing.,https://play.google.com/store/apps/details?id=in.kerala.gov.in.keralapension
+kerala-pension,Google Play,,Complaint,"After an update it answers “Invalid request”, even after reinstalling.",https://play.google.com/store/apps/details?id=in.kerala.gov.in.keralapension
+kerala-pension,App Store,,Complaint,"A nice app, but it had not worked for two weeks.",https://apps.apple.com/in/app/kerala-pension/id6473403650
+kathir,App Store,,Complaint,No way to rate the officers who serve farmers.,https://apps.apple.com/in/app/kathir/id6451965818
+nammude-keralam,App Store,2026-11-11,Complaint,"Takes payment to add a name to a birth certificate, though that service was suspended in July 2026.",https://apps.apple.com/in/app/nammude-keralam/id1595554541
+nammude-keralam,App Store,,Complaint,A road complaint stayed “pending” for over two weeks.,https://apps.apple.com/in/app/nammude-keralam/id1595554541
+kochi1,App Store,2025-12-01,Complaint,Online recharge doesn’t reach the card’s chip without a visit to the counter.,https://apps.apple.com/in/app/kochi1-from-kmrl-axis-bank/id1573540630
+kochi1,Google Play,,Complaint,"Counter staff said tickets bought in the app weren’t working, so the boat was missed.",https://play.google.com/store/apps/details?id=com.transitfe
+ayyan,App Store,,Praise,Very helpful.,https://apps.apple.com/in/app/ayyan/id6737429727
+ayyan,App Store,2024-12-10,Complaint,Screens stay blank and it asks to check the internet.,https://apps.apple.com/in/app/ayyan/id6737429727
+pwd4u,App Store,2021-06-21,Praise,Reporting a road problem takes only a few taps.,https://apps.apple.com/in/app/pwd4u/id1571504236
+kerala-tourism,App Store,,Praise,"Simple, and useful for planning a trip.",https://apps.apple.com/in/app/kerala-tourism-official/id1460526344
+prd-live,Google Play,,Complaint,Wants English menus for people near the state border who don’t read Malayalam.,https://play.google.com/store/apps/details?id=in.gov.kerala.prd
+dwms-connect,Google Play,,Praise,Helpful for students and new graduates looking for jobs and internships.,https://play.google.com/store/apps/details?id=com.agri.jobconnect
+dwms-connect,Google Play,,Complaint,"Slow, and doesn’t work properly.",https://play.google.com/store/apps/details?id=com.agri.jobconnect
+kerala-lottery-official,Google Play,,Complaint,Results don’t appear and the ticket scanner doesn’t work.,https://play.google.com/store/apps/details?id=gov.kerala.lotis
+kemapp,Google Play,,Complaint,"Gets stuck at payment, and support numbers don’t answer.",https://play.google.com/store/apps/details?id=com.bpm.ksebapp
+spark-onmobile,Google Play,,Praise,"A good start, and easy to sign in to with an employee number.",https://play.google.com/store/apps/details?id=in.gov.kerala.spark.onmobile
+spark-onmobile,Google Play,,Complaint,Leave requests show the wrong controlling officer.,https://play.google.com/store/apps/details?id=in.gov.kerala.spark.onmobile
