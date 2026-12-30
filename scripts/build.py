@@ -55,6 +55,7 @@ def signal(a):
 
 def main():
     T = {n: rows(n) for n in ('sources', 'departments', 'organisations', 'apps', 'roles', 'money', 'history', 'app_store', 'reviews', 'details')}
+    T['apps'] += rows('apps-more')          # the list of apps is kept in two files
     overlaps = json.loads((ROOT / 'data' / 'overlaps.json').read_text(encoding='utf-8'))
     for n, rules in ALLOWED.items():
         for r in T[n]:
