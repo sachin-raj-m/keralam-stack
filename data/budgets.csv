@@ -1,0 +1,58 @@
+id,department,line,body,spent_2223,spent_2324,budget_2425,revised_2425,budget_2526,page,source_id
+d01,Information Technology,"State IT Mission, running costs",Kerala State IT Mission,273883000,275101000,303800000,121520000,488300000,135,plan-stmt-2526
+d02,Information Technology,"State IT Mission, equipment and systems",Kerala State IT Mission,552118000,231023000,868000000,215040000,852000000,135,plan-stmt-2526
+d03,Information Technology,Akshaya,Kerala State IT Mission,35292000,35785000,39500000,25084000,39500000,137,plan-stmt-2526
+d04,Information Technology,K-FON network,KSITIL,845625000,297081000,975000000,243750000,100000000,136,plan-stmt-2526
+d05,Information Technology,"K-FON network, new budget line",K-FON,0,0,0,0,1000000000,138,plan-stmt-2526
+d06,Information Technology,C-DIT,C-DIT,31668000,7919000,60000000,15000000,73200000,137,plan-stmt-2526
+d07,General Education,"KITE, including Samagra and Sampoorna",KITE,175089000,153734000,385000000,150000000,385000000,167,plan-stmt-2526
+d08,Higher Education,K-REAP university reforms,Higher Education Dept,0,0,134000000,35108000,134000000,175,plan-stmt-2526
+d09,Health,e-Health / Kerala Digital Health Mission,Health Dept,84849000,107633000,276000000,138667000,276000000,211,plan-stmt-2526
+d10,Health,Health Information Management System,Health Dept,10632000,13000000,20000000,9049000,20000000,216,plan-stmt-2526
+d11,Transport,KSRTC total computerisation and e-governance,KSRTC,83000000,55150000,100000000,35000000,120000000,148,plan-stmt-2526
+d12,Public Works,"PWD e-governance (PRICE, RMMS, e-office etc.)",Public Works Dept,8837000,7707000,16000000,6000000,25000000,142,plan-stmt-2526
+d13,Transport,Integrated Intelligent Public Transport System app,Motor Vehicles Dept,0,0,10000000,100000,9000000,149,plan-stmt-2526
+d14,Transport,Vehicle Location Tracking Platform (Nirbhaya),Motor Vehicles Dept,0,0,20000000,200000,25000000,149,plan-stmt-2526
+d15,Finance and Taxes,Lucky Bill app and prizes,State GST Dept,33555000,0,0,13492000,0,289,plan-stmt-2526
+d16,Labour,"ATHIDHI mobile app, guest worker registration",Labour Dept,1373000,0,0,0,0,244,plan-stmt-2526
+d17,Labour,"e-SHRAM portal, state share",Labour Dept,5000000,0,0,0,0,244,plan-stmt-2526
+d18,Labour,Job portal and overseas recruitment project,Labour Dept,7130000,6634000,10000000,5000000,10000000,241,plan-stmt-2526
+d19,Labour,Labour IT-enabled initiatives,Labour / Industrial Training,3279000,17588000,25000000,15096000,20000000,241,plan-stmt-2526
+d20,Labour,Modernisation and e-payment of wages,Labour Dept,10837000,11299000,15000000,11500000,10000000,241,plan-stmt-2526
+d21,Labour,Computerisation of employment exchanges,Employment,3761000,4241000,5000000,2500000,5000000,238,plan-stmt-2526
+d22,Labour,ITD-IMS (training department system),Industrial Training Dept,0,0,2500000,100000,3500000,245,plan-stmt-2526
+d23,Finance and Taxes,Treasury computerisation (old head),Treasuries / Finance,36768000,72726000,0,0,0,276,plan-stmt-2526
+d24,Finance and Taxes,"Treasury computerisation, IFMS head",Treasuries / Finance,0,101482000,70000000,29000000,77000000,276,plan-stmt-2526
+d25,Finance and Taxes,Treasury central server and ATM (old head),Treasuries / Finance,190686000,0,0,0,0,284,plan-stmt-2526
+d26,Finance and Taxes,Treasury central server and ATM (new head),Treasuries / Finance,0,34751000,75000000,108000000,75000000,284,plan-stmt-2526
+d27,Finance and Taxes,SPARK Version 2.0,Finance Dept,0,150000,18320000,17645000,18320000,289,plan-stmt-2526
+d28,Finance and Taxes,"IT Software Division, Finance",Finance Dept,0,0,0,0,10000000,290,plan-stmt-2526
+d29,Finance and Taxes,State GST information and technology facilities,State GST Dept,28674000,27563000,30000000,29500000,81000000,286,plan-stmt-2526
+d30,Revenue,Computerisation of Revenue Department (ReLIS etc.),Revenue Dept,181778000,39523000,265000000,66250000,265000000,285,plan-stmt-2526
+d31,Revenue,Integration of Land Record Service Delivery (Ente Bhoomi / ILIMS),Survey and Land Records,33948000,60263000,75000000,37400000,126000000,275,plan-stmt-2526
+d32,Finance and Taxes,Registration Department computerisation,Registration Dept,38513000,51940000,75000000,31955000,50000000,276,plan-stmt-2526
+d33,Finance and Taxes,Digitalisation of old registered deeds,Registration Dept,79268000,75185000,96600000,57351000,96966000,286,plan-stmt-2526
+d34,Home,"iAPS, police internal file system",Kerala Police,19487000,24992000,35000000,16800000,35000000,277,plan-stmt-2526
+d35,Home,"CCTNS, state scheme",Kerala Police,23700000,41033000,35000000,17600000,40000000,283,plan-stmt-2526
+d36,Home,Cyberdome,Kerala Police,26000000,18861000,27300000,18700000,30000000,282,plan-stmt-2526
+d37,Home,Artificial intelligence in police,Kerala Police,13000000,10234000,17500000,11200000,20000000,282,plan-stmt-2526
+d38,Home,Kerala Police Data Centre,Kerala Police,3250000,4100000,5000000,2500000,7500000,282,plan-stmt-2526
+d39,Home,ANPR cameras,Kerala Police,38760000,446000,20000000,19800000,20000000,282,plan-stmt-2526
+d40,Home,AMC of police hardware,Kerala Police,4148000,4554000,10000000,5600000,10000000,283,plan-stmt-2526
+d41,Excise,"Excise modernisation, revenue head",Excise Dept,57963000,56176000,78500000,19000000,78500000,285,plan-stmt-2526
+d42,Excise,Liquor track and trace,Excise Dept,0,0,1714000,1148000,1714000,288,plan-stmt-2526
+d43,Public Service Commission,PSC computerisation,Kerala PSC,23759000,17070000,20000000,10000000,20000000,276,plan-stmt-2526
+d44,Legislature and Secretariat,Legislature Secretariat / MLA information system,Legislature Secretariat,63222000,25650000,7090000,24526000,7161000,275,plan-stmt-2526
+d45,Law and Judiciary,Technical modernisation of the judiciary,Judiciary,99478000,26935000,33000000,16500000,33000000,286,plan-stmt-2526
+d46,Law and Judiciary,e-Court service in vigilance courts,Vigilance courts,2280000,0,10000000,5000000,10000000,289,plan-stmt-2526
+d47,Law and Judiciary,Administrative Tribunal computerisation,Kerala Administrative Tribunal,2317000,2270000,2700000,1350000,2700000,287,plan-stmt-2526
+d48,Scheduled Castes Development,SC Development modernisation and e-governance,SC Development Dept,30173000,18428000,50000000,17000000,30000000,248,plan-stmt-2526
+d49,Public Relations,Websites and new media,Information and Public Relations,0,26431000,0,27810000,50000000,236,plan-stmt-2526
+d50,Public Relations,I&PR IT service,Information and Public Relations,2787000,534000,2700000,1469000,3000000,237,plan-stmt-2526
+d51,Water Resources,Kerala Water Authority e-governance and GIS,Kerala Water Authority,5272000,3809000,10000000,500000,10000000,220,plan-stmt-2526
+d52,Water Resources,Kerala Water Authority ERP,Kerala Water Authority,442000,6348000,10000000,2000000,10000000,221,plan-stmt-2526
+d53,Power,KSEB IT enabled service,KSEB,501572000,26694000,100000000,136115000,150000000,99,plan-stmt-2526
+d54,Industries,Mining e-governance project,Mining and Geology,9578000,6506000,15000000,3750000,15000000,134,plan-stmt-2526
+d55,Ports,Hydrographic Survey digital governance,Hydrographic Survey Wing,3257000,1736000,4800000,2400000,5000000,141,plan-stmt-2526
+d56,Housing,GIS housing status system,Housing,3500000,1337000,4300000,2150000,4000000,224,plan-stmt-2526
+d57,Civil Supplies,"Smart PDS, State share",Civil Supplies,0,0,14000000,14000000,10000000,299-300,plan-stmt-2526

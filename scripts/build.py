@@ -20,7 +20,7 @@ ALLOWED = {
         'audience': {'Public', 'Public and staff', 'Staff', 'Not confirmed'},
         'verification': {'Government confirmed', 'News confirmed', 'Store or secondary only', 'Needs checking'}},
     'money': {
-        'scope': {'The app', 'Whole project'}, 'stage': set(STAGES), 'counted': {'yes', 'no'},
+        'scope': {'The app', 'Whole project', 'Shared budget'}, 'stage': set(STAGES), 'counted': {'yes', 'no'},
         'nature': {'Mostly software', 'Mostly equipment, networks or field work', 'Both', 'Upkeep', 'Not stated'},
         'evidence': {'Official document', 'Official statement in the news', 'News or secondary report', 'Disputed'}},
     'organisations': {'type': {'State body', 'Central body', 'Private company', 'Other public or joint company'}},
@@ -54,7 +54,7 @@ def signal(a):
     return 'Modest reach' if d >= 10_000 else 'Low reach'
 
 def main():
-    T = {n: rows(n) for n in ('sources', 'departments', 'organisations', 'apps', 'roles', 'money', 'history', 'app_store', 'reviews', 'details')}
+    T = {n: rows(n) for n in ('sources', 'departments', 'organisations', 'apps', 'roles', 'money', 'history', 'app_store', 'reviews', 'details', 'budgets')}
     T['apps'] += rows('apps-more')          # the list of apps is kept in two files
     overlaps = json.loads((ROOT / 'data' / 'overlaps.json').read_text(encoding='utf-8'))
     for n, rules in ALLOWED.items():
@@ -91,6 +91,10 @@ def main():
         if not m['sources']: bad.append(f"{m['id']}: no source")
         refs(m['id'], m['sources'], known['sources'], 'source'); refs(m['id'], [m['app_id'], *split(m['also'])], known['apps'], 'app')
         m['also'] = split(m['also'])
+    for b in T['budgets']:
+        if b['department'] not in dep: bad.append(f"budgets {b['id']}: unknown department")
+        refs('budgets', [b['source_id']], known['sources'], 'source')
+        for k in ('spent_2223', 'spent_2324', 'budget_2425', 'revised_2425', 'budget_2526'): b[k] = int(b[k])
     for d in T['details']: d['features'] = split(d['features'])
     for h in T['history']: refs('history', [h['app_id']], known['apps'], 'app'); h['value'] = float(h['value'])
     for n in ('app_store', 'reviews', 'details'):
@@ -110,7 +114,7 @@ def main():
 
     slim = lambda items: [{k: v for k, v in r.items() if v not in ('', None, []) and k != 'source_ids'} for r in items]
     lines = lambda items: '[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in items) + '\n]'
-    meta = {n: slim(T[n]) for n in ('sources', 'departments', 'organisations', 'roles', 'money', 'history', 'app_store', 'reviews', 'details')} | {'overlaps': overlaps}
+    meta = {n: slim(T[n]) for n in ('sources', 'departments', 'organisations', 'roles', 'money', 'history', 'app_store', 'reviews', 'details', 'budgets')} | {'overlaps': overlaps}
     (ROOT / 'site/records.json').write_text(lines(out) + '\n', encoding='utf-8')
     (ROOT / 'site/meta.json').write_text(f'{{\n"as_of": "{AS_OF}",\n' + ',\n'.join(f'"{k}": {lines(v)}' for k, v in meta.items()) + '\n}\n', encoding='utf-8')
     seed(out, T, overlaps)
@@ -125,6 +129,7 @@ def seed(out, T, overlaps):
     dep = {d['name']: d['id'] for d in T['departments']}
     put('departments', ['id', 'name', 'sector', 'bodies', 'coverage'], T['departments'])
     put('sources', ['id', 'title', 'publisher', 'kind', 'published', 'read', 'url'], T['sources'])
+    put('budgets', ['id', 'department_id', 'line', 'body', 'spent_2223', 'spent_2324', 'budget_2425', 'revised_2425', 'budget_2526', 'page', 'source_id'], [{**b, 'department_id': dep[b['department']]} for b in T['budgets']])
     put('organisations', ['id', 'name', 'type', 'detail'], T['organisations'])
     put('apps', ['id', 'name', 'type', 'type_reason', 'purpose', 'function', 'task', 'audience', 'department_id', 'agency', 'publisher', 'package', 'ios', 'status', 'signal', 'downloads', 'installs_est', 'installs_30d', 'installs_30d_seen', 'rating', 'reviews',
                  'launched', 'launch_year', 'last_updated', 'figures_seen', 'verification', 'evidence', 'evidence_url', 'source_url', 'note'], [{**r, 'department_id': dep[r['department']]} for r in out])
