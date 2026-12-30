@@ -78,7 +78,7 @@ const plan = (L, dept) => { const amt = v => v == null ? none('Not found') : v ?
 
 /* ---------- one app ---------- */
 function detail(a) {
-  const cash = M.money.filter(m => m.app_id === a.id || m.also?.includes(a.id)).sort((x, y) => isShared(x) - isShared(y) || FIRM.indexOf(x.stage) - FIRM.indexOf(y.stage)), top = a.cash, wide = a.shared, lines = M.budgets.filter(b => b.apps.includes(a.id)), V = M.reviews.filter(r => r.app_id === a.id), D = M.details.find(d => d.app_id === a.id) || {}, like = [...new Set(M.overlaps.filter(o => o.apps.includes(a.id)).flatMap(o => o.apps))].filter(i => i !== a.id && by[i]), hist = M.history.filter(h => h.app_id === a.id).sort((x, y) => x.date < y.date ? -1 : 1);
+  const cash = M.money.filter(m => m.app_id === a.id || m.also?.includes(a.id)).sort((x, y) => isShared(x) - isShared(y) || (y === a.own) - (x === a.own) || FIRM.indexOf(x.stage) - FIRM.indexOf(y.stage)), top = a.cash, wide = a.shared, lines = M.budgets.filter(b => b.apps.includes(a.id)), V = M.reviews.filter(r => r.app_id === a.id), D = M.details.find(d => d.app_id === a.id) || {}, like = [...new Set(M.overlaps.filter(o => o.apps.includes(a.id)).flatMap(o => o.apps))].filter(i => i !== a.id && by[i]), hist = M.history.filter(h => h.app_id === a.id).sort((x, y) => x.date < y.date ? -1 : 1);
   const row = (t, d) => `<dt>${t}</dt><dd>${d || none('Not known')}</dd>`, src = [...new Set([a.source_url, a.evidence_url, D.url].filter(Boolean))], gp = a.package ? `https://play.google.com/store/apps/details?id=${a.package}` : '';
   const say = (v, title) => { const g = V.filter(r => r.view === v).sort((x, y) => (y.date || '').localeCompare(x.date || '')); return `<div><h3>${title}</h3>${g.length ? `<ul class="says">${g.map(r => `<li><p>${esc(r.says)}</p><span class="oy-small">${link(r.url, r.store)}${r.date ? ', ' + day(r.date) : ''}</span></li>`).join('')}</ul>` : `<p class="none">None among the reviews read.</p>`}</div>` };
   const store = (name, cells, u) => `<tr><th scope="row">${u ? link(u, name) : name}</th>${cells.map(c => `<td>${c}</td>`).join('')}</tr>`;
@@ -194,7 +194,7 @@ async function saveCsv(btn) {
   M.departments.forEach(d => dep[d.name] = d);
   const org = Object.fromEntries(M.organisations.map(o => [o.id, o])); M.year = `${M.as_of.slice(0, 4) - 1}${M.as_of.slice(4)}`;
   A.forEach(a => {
-    by[a.id] = a; const mine = M.money.filter(m => m.app_id === a.id || m.also?.includes(a.id)), real = mine.filter(m => !isShared(m)); a.own = firmest(real.filter(m => m.app_id === a.id)); a.cash = a.own || firmest(real); a.shared = firmest(mine.filter(isShared)); a.apple = M.app_store.find(x => x.app_id === a.id);
+    by[a.id] = a; const mine = M.money.filter(m => m.app_id === a.id || m.also?.includes(a.id)), real = mine.filter(m => !isShared(m)); a.own = firmest(real.filter(m => m.app_id === a.id && m.counted)); a.cash = a.own || firmest(real); a.shared = firmest(mine.filter(isShared)); a.apple = M.app_store.find(x => x.app_id === a.id);
     const o = [...new Set(M.roles.filter(r => r.app_id === a.id).map(r => r.org_id))].map(i => org[i]); a.makers = o.map(x => x.name); a.kinds = o.map(x => x.type);
     a.text = [a.name, a.purpose, a.agency, a.department, a.publisher, ...a.makers].join(' ').toLowerCase();
   });
