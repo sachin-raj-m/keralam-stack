@@ -29,6 +29,7 @@ ALLOWED = {
     'sources': {'read': {'Page', 'Part of page', 'Search extract'}},
 }
 STATUS = {'Active': 'In use', 'Stale': 'Not maintained', 'Withdrawn': 'Withdrawn', 'Planned': 'Not launched', 'Listed': 'Not confirmed', 'Unverified': 'Not confirmed'}
+PLAN = ('spent_2223', 'allotted_2324', 'spent_2324', 'allotted_2425', 'spent_2425', 'allotted_2526', 'revised_2526')   # empty means not found
 bad = []
 
 def rows(name):
@@ -93,8 +94,10 @@ def main():
         m['also'] = split(m['also'])
     for b in T['budgets']:
         if b['department'] not in dep: bad.append(f"budgets {b['id']}: unknown department")
-        refs('budgets', [b['source_id']], known['sources'], 'source')
-        for k in ('spent_2223', 'spent_2324', 'budget_2425', 'revised_2425', 'budget_2526'): b[k] = int(b[k])
+        b['apps'], b['sources'] = split(b['app_ids']), split(b['source_ids'])
+        if not b['apps']: bad.append(f"budgets {b['id']}: name at least one app")
+        refs(f"budgets {b['id']}", b['sources'], known['sources'], 'source'); refs(f"budgets {b['id']}", b['apps'], known['apps'], 'app')
+        for k in PLAN: b[k] = int(b[k]) if b[k] else None
     for d in T['details']: d['features'] = split(d['features'])
     for h in T['history']: refs('history', [h['app_id']], known['apps'], 'app'); h['value'] = float(h['value'])
     for n in ('app_store', 'reviews', 'details'):
@@ -112,7 +115,7 @@ def main():
         a.pop('launched_basis')
         out.append({k: v for k, v in a.items() if v not in ('', None, [])})
 
-    slim = lambda items: [{k: v for k, v in r.items() if v not in ('', None, []) and k != 'source_ids'} for r in items]
+    slim = lambda items: [{k: v for k, v in r.items() if v not in ('', None, []) and k not in ('source_ids', 'app_ids')} for r in items]
     lines = lambda items: '[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in items) + '\n]'
     meta = {n: slim(T[n]) for n in ('sources', 'departments', 'organisations', 'roles', 'money', 'history', 'app_store', 'reviews', 'details', 'budgets')} | {'overlaps': overlaps}
     (ROOT / 'site/records.json').write_text(lines(out) + '\n', encoding='utf-8')
@@ -129,10 +132,12 @@ def seed(out, T, overlaps):
     dep = {d['name']: d['id'] for d in T['departments']}
     put('departments', ['id', 'name', 'sector', 'bodies', 'coverage'], T['departments'])
     put('sources', ['id', 'title', 'publisher', 'kind', 'published', 'read', 'url'], T['sources'])
-    put('budgets', ['id', 'department_id', 'line', 'body', 'spent_2223', 'spent_2324', 'budget_2425', 'revised_2425', 'budget_2526', 'page', 'source_id'], [{**b, 'department_id': dep[b['department']]} for b in T['budgets']])
+    put('budgets', ['id', 'department_id', 'line', 'body', *PLAN], [{**b, 'department_id': dep[b['department']]} for b in T['budgets']])
+    put('budget_sources', ['budget_id', 'source_id'], [{'budget_id': b['id'], 'source_id': s} for b in T['budgets'] for s in b['sources']])
     put('organisations', ['id', 'name', 'type', 'detail'], T['organisations'])
     put('apps', ['id', 'name', 'type', 'type_reason', 'purpose', 'function', 'task', 'audience', 'department_id', 'agency', 'publisher', 'package', 'ios', 'status', 'signal', 'downloads', 'installs_est', 'installs_30d', 'installs_30d_seen', 'rating', 'reviews',
                  'launched', 'launch_year', 'last_updated', 'figures_seen', 'verification', 'evidence', 'evidence_url', 'source_url', 'note'], [{**r, 'department_id': dep[r['department']]} for r in out])
+    put('budget_apps', ['budget_id', 'app_id'], [{'budget_id': b['id'], 'app_id': i} for b in T['budgets'] for i in b['apps']])
     put('roles', ['app_id', 'org_id', 'role', 'source_id'], T['roles'])
     put('money', ['id', 'app_id', 'scope', 'stage', 'covers', 'nature', 'amount_inr', 'fy', 'payer', 'payee', 'evidence', 'counted', 'note'], T['money'])
     put('money_sources', ['money_id', 'source_id'], [{'money_id': m['id'], 'source_id': s} for m in T['money'] for s in m['sources']])
